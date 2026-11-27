@@ -1,327 +1,487 @@
-@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@500;700&display=swap');
-
-:root {
-  --bg-main: #0b0f19;
-  --bg-card: #131a2a;
-  --bg-card-hover: #1a2338;
-  --primary: #3b82f6;
-  --primary-glow: rgba(59, 130, 246, 0.35);
-  --secondary: #8b5cf6;
-  --coin-gold: #f59e0b;
-  --coin-bg: rgba(245, 158, 11, 0.12);
-  --text-main: #f8fafc;
-  --text-muted: #94a3b8;
-  --border-color: rgba(255, 255, 255, 0.08);
-  --radius: 14px;
-}
-
+/* ================= GLOBAL ================= */
 * {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-  font-family: 'Cairo', 'Inter', sans-serif;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
 }
 
 body {
-  background-color: var(--bg-main);
-  color: var(--text-main);
-  direction: rtl;
-  line-height: 1.6;
-  overflow-x: hidden;
+    background: #f0f2f5;
+    overflow-x: hidden;
 }
 
-/* Navbar */
-.navbar {
-  position: sticky;
-  top: 0;
-  z-index: 1000;
-  background: rgba(11, 15, 25, 0.85);
-  backdrop-filter: blur(12px);
-  border-bottom: 1px solid var(--border-color);
-  padding: 0.9rem 5%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 1rem;
+/* ================= HEADER STRUCTURE & DESIGN ================= */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 20px; /* الـ Padding الجانبي */
+    background: #1f2937; /* اللون الغامق الشيك */
+    position: sticky;
+    top: 0;
+    height: 65px; /* ارتفاع ثابت يضمن التناسق */
+    z-index: 1000;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+    box-sizing: border-box;
 }
 
-.brand-box {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  text-decoration: none;
+/* توزيع الأقسام الثلاثة لضمان عدم التداخل */
+.header .right, .header .center, .header .left {
+    flex: 1;
+    display: flex;
+    align-items: center;
 }
 
-.brand-logo {
-  width: 40px;
-  height: 40px;
-  border-radius: 10px;
-  object-fit: cover;
-  border: 1px solid var(--primary);
+.header .center { justify-content: center; }
+.header .left { justify-content: flex-end; } /* اللوجو جهة اليسار */
+.header .right { gap: 15px; } /* المسافة بين أيقونة الإعدادات وصورة البروفايل */
+
+/* ================= LOGO STYLE ================= */
+.header .left h2 {
+    font-size: 24px;
+    font-weight: 700;
+    color: white;
+    margin: 0;
+    cursor: pointer;
+    transition: 0.3s ease;
 }
 
-.brand-title {
-  font-size: 1.5rem;
-  font-weight: 800;
-  background: linear-gradient(90deg, #fff, #93c5fd);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+.header .left h2:hover {
+    letter-spacing: 2px;
+    color: #60a5fa;
+    text-shadow: 0 0 10px rgba(96,165,250,0.5);
+    transform: scale(1.05);
 }
 
-.update-badge {
-  background: linear-gradient(135deg, var(--primary), var(--secondary));
-  color: #fff;
-  font-family: 'Inter', sans-serif;
-  font-size: 0.75rem;
-  font-weight: 700;
-  padding: 3px 10px;
-  border-radius: 20px;
-  letter-spacing: 0.5px;
-  box-shadow: 0 0 15px var(--primary-glow);
-  text-transform: uppercase;
+/* ================= LINKS & ANIMATION ================= */
+.links {
+    display: flex;
+    gap: 15px;
 }
 
-.nav-links {
-  display: flex;
-  align-items: center;
-  gap: 1.2rem;
-  list-style: none;
+.links a {
+    text-decoration: none;
+    color: white;
+    font-weight: 600;
+    font-size: 14px;
+    transition: 0.3s ease;
+    position: relative;
 }
 
-.nav-links a {
-  color: var(--text-muted);
-  text-decoration: none;
-  font-weight: 600;
-  font-size: 0.95rem;
-  transition: 0.25s;
+.links a:hover {
+    color: #60a5fa;
+    transform: translateY(-3px);
 }
 
-.nav-links a:hover, .nav-links a.active {
-  color: #fff;
+.links a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -5px;
+    width: 0%;
+    height: 2px;
+    background: #60a5fa;
+    transition: 0.3s;
 }
 
-/* Coins & Auth Controls */
-.nav-actions {
-  display: flex;
-  align-items: center;
-  gap: 10px;
+.links a:hover::after {
+    width: 100%;
 }
 
-.coin-wallet {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  background: var(--coin-bg);
-  border: 1px solid rgba(245, 158, 11, 0.35);
-  color: var(--coin-gold);
-  padding: 6px 14px;
-  border-radius: 999px;
-  font-weight: 700;
-  font-size: 0.9rem;
-  cursor: pointer;
-  transition: 0.25s;
+/* ================= ICONS & BUTTONS ================= */
+#navProfilePic, #ht {
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid transparent;
+    transition: 0.3s;
 }
 
-.coin-wallet:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 4px 15px rgba(245, 158, 11, 0.2);
+#navProfilePic:hover, #ht:hover {
+    border-color: #60a5fa;
 }
 
-.btn {
-  padding: 8px 16px;
-  border-radius: 10px;
-  font-weight: 700;
-  font-size: 0.9rem;
-  border: none;
-  cursor: pointer;
-  text-decoration: none;
-  transition: 0.25s;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
+#but {
+    background: #374151; /* لون متناسق مع الهيدر */
+    color: white;
+    width: 38px;
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    font-size: 22px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
 }
 
-.btn-login {
-  background: var(--primary);
-  color: #fff;
+#but:hover {
+    background: #60a5fa;
+    transform: rotate(90deg);
 }
 
-.btn-login:hover {
-  background: #2563eb;
-  box-shadow: 0 0 15px var(--primary-glow);
+/* ================= MOBILE RESPONSIVE ================= */
+@media (max-width: 600px) {
+    /* إخفاء اللينكات في الموبايل عشان الزحمة */
+    .header .links {
+        display: none;
+    }
+
+    .header .left h2 {
+        font-size: 20px;
+    }
+
+    .header {
+        padding: 0 12px;
+        height: 60px; /* تقليل الارتفاع شوية في الموبايل */
+    }
+
+    .header .right {
+        gap: 10px;
+    }
+}
+/* ================= POSTS ================= */
+.section {
+    max-width: 600px;
+    margin: 20px auto;
+    padding: 0 10px;
 }
 
-.btn-logout {
-  background: rgba(239, 68, 68, 0.12);
-  color: #f87171;
-  border: 1px solid rgba(239, 68, 68, 0.3);
+.post {
+    background: white; border-radius: 12px; margin: 15px auto; padding: 15px;
+    max-width: 600px; width: 95%; box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    border: 1px solid #e5e7eb; transition: 0.3s;
 }
 
-.btn-logout:hover {
-  background: #ef4444;
-  color: #fff;
+.post-header { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+.post-header img { width: 45px; height: 45px; border-radius: 50%; object-fit: cover; }
+.username { font-weight: bold; color: #1c1e21; font-size: 15px; }
+.post-time { font-size: 12px; color: #65676b; }
+
+.post-text { font-size: 16px; color: #050505; line-height: 1.4; margin-bottom: 12px; }
+
+.post-media { width: calc(100% + 30px); margin-left: -15px; margin-right: -15px; max-height: 450px; object-fit: cover; border-top: 1px solid #eee; border-bottom: 1px solid #eee; }
+
+.post-stats { display: flex; justify-content: space-between; padding: 10px 0; font-size: 13px; color: #65676b; border-bottom: 1px solid #ebedf0; }
+
+.post-actions { display: flex; justify-content: space-around; padding-top: 10px; }
+.post-actions button { 
+    background: none; border: none; padding: 8px; color: #65676b; font-weight: 600; 
+    cursor: pointer; flex: 1; border-radius: 5px; transition: 0.2s;
+}
+.post-actions button:hover { background: #f2f2f2; }
+.like-active { color: #1877f2 !important; }
+/* شكل اللايك لما يتعمل active */
+.like-active {
+    color: #ef4444 !important;
+}
+#tex {
+    width: 90%;
+    max-width: 600px;
+
+    padding: 14px;
+    border-radius: 12px;
+
+    border: 1px solid #e5e7eb;
+    outline: none;
+
+    font-size: 15px;
+
+    margin: 10px auto;
+    display: block;
+
+    resize: none;
+
+    transition: 0.2s ease;
+    background: #f9fafb;
 }
 
-/* Hero Section */
-.hero {
-  padding: 4rem 5% 3rem;
-  text-align: center;
-  background: radial-gradient(circle at top center, rgba(59, 130, 246, 0.15), transparent 65%);
+#tex:focus {
+    border-color: #3b82f6;
+    background: #fff;
+    box-shadow: 0 0 10px rgba(59,130,246,0.2);
 }
 
-.hero-tag {
-  display: inline-block;
-  padding: 6px 16px;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid var(--border-color);
-  border-radius: 50px;
-  font-size: 0.85rem;
-  color: #93c5fd;
-  margin-bottom: 1rem;
+#se {
+    display: block;
+    margin: 8px auto;
+
+    padding: 10px 18px;
+    border-radius: 10px;
+
+    border: none;
+    cursor: pointer;
+
+    background: #2563eb;
+    color: white;
+
+    font-weight: bold;
+    font-size: 14px;
+
+    transition: 0.2s ease;
 }
 
-.hero h1 {
-  font-size: 2.6rem;
-  font-weight: 800;
-  margin-bottom: 1rem;
-  line-height: 1.3;
+#se:hover {
+    background: #1d4ed8;
+    transform: scale(1.05);
 }
 
-.hero p {
-  color: var(--text-muted);
-  max-width: 650px;
-  margin: 0 auto 2rem;
-  font-size: 1.05rem;
+#se:active {
+    transform: scale(0.98);
+}
+#imgBtn, #videoBtn {
+    margin: 5px;
+    padding: 8px 12px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    background: #f3f4f6;
 }
 
-.hero-buttons {
-  display: flex;
-  justify-content: center;
-  gap: 1rem;
-  flex-wrap: wrap;
+#imgBtn:hover, #videoBtn:hover {
+    background: #e5e7eb;
+}
+.chat-toggle {
+    position: fixed;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    background: #2563eb;
+    color: white;
+    width: 40px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-top-right-radius: 10px;
+    border-bottom-right-radius: 10px;
+    text-decoration: none;
+    font-size: 20px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.2);
+    transition: 0.3s;
 }
 
-.btn-store {
-  background: linear-gradient(135deg, var(--coin-gold), #d97706);
-  color: #0b0f19;
-  padding: 12px 24px;
-  font-size: 1rem;
+.chat-toggle:hover {
+    width: 50px;
+}
+.right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+/* ================= PROFILE IMAGE ================= */
+#navProfilePic {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid white;
+    cursor: pointer;
+    transition: all 0.3s ease;
 }
 
-.btn-post {
-  background: var(--bg-card);
-  color: #fff;
-  border: 1px solid var(--border-color);
-  padding: 12px 24px;
-  font-size: 1rem;
+/* هوفر */
+#navProfilePic:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 10px rgba(96,165,250,0.7);
+    border-color: #60a5fa;
 }
 
-.btn-post:hover {
-  border-color: var(--primary);
+/* عند الضغط */
+#navProfilePic:active {
+    transform: scale(0.95);
 }
 
-/* Sections & Grid */
-.container {
-  max-width: 1250px;
-  margin: 0 auto;
-  padding: 2rem 5%;
+
+/* ================= SETTINGS ICON ================= */
+#ht {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: white;
+    padding: 6px;
+    cursor: pointer;
+    transition: all 0.3s ease;
 }
 
-.section-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 1.5rem;
+/* هوفر */
+#ht:hover {
+    transform: rotate(90deg) scale(1.1);
+    background: #60a5fa;
+    box-shadow: 0 0 12px rgba(96,165,250,0.6);
 }
 
-.section-header h2 {
-  font-size: 1.5rem;
-  font-weight: 700;
+/* عند الضغط */
+#ht:active {
+    transform: scale(0.9) rotate(180deg);
+}
+/* =============================================
+   النظام الموحد للوضع المظلم - Kirafix Final Dark Mode
+   ============================================= */
+
+body.dark-mode {
+    background-color: #111212 !important; /* خلفية الصفحة الغامقة */
+    color: #ffffff !important; /* اللون الأساسي للنصوص */
 }
 
-.grid-cards {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
-  gap: 1.5rem;
+/* 1. الحاويات الرئيسية (البوستات، الكروت، المودال) */
+body.dark-mode .chat-container, 
+body.dark-mode .profile-header, 
+body.dark-mode .post, 
+body.dark-mode .composer,
+body.dark-mode .modal-content,
+body.dark-mode .setting-card,
+body.dark-mode .profile-card {
+    background-color: #1c1e21 !important;
+    border-color: #3e4042 !important;
+    color: #ffffff !important;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.5) !important;
 }
 
-.card {
-  background: var(--bg-card);
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius);
-  padding: 1.4rem;
-  transition: 0.3s;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
+/* 2. الهيدر وبار الإدخال */
+body.dark-mode .header,
+body.dark-mode .chat-header, 
+body.dark-mode .input-bar {
+    background-color: #242526 !important;
+    border-bottom: 1px solid #3e4042 !important;
+    color: #ffffff !important;
 }
 
-.card:hover {
-  transform: translateY(-5px);
-  background: var(--bg-card-hover);
-  border-color: rgba(59, 130, 246, 0.4);
+/* 3. النصوص العامة (عناوين، فقرات، سبان) */
+body.dark-mode h1, 
+body.dark-mode h2, 
+body.dark-mode h3, 
+body.dark-mode p, 
+body.dark-mode span, 
+body.dark-mode div,
+body.dark-mode label,
+body.dark-mode small {
+    color: #ffffff !important;
 }
 
-.card-badge {
-  align-self: flex-start;
-  font-size: 0.75rem;
-  padding: 3px 10px;
-  border-radius: 6px;
-  background: rgba(59, 130, 246, 0.15);
-  color: #60a5fa;
-  margin-bottom: 0.8rem;
+/* 4. حقول الكتابة (Input, Textarea, Select) */
+body.dark-mode #messageInput, 
+body.dark-mode #tex,
+body.dark-mode input, 
+body.dark-mode textarea,
+body.dark-mode select {
+    background-color: #3a3b3c !important;
+    color: #ffffff !important;
+    border: 1px solid #4e4f50 !important;
 }
 
-.card h3 {
-  font-size: 1.15rem;
-  margin-bottom: 0.5rem;
+/* 5. فقاعات الشات (رسائل الآخرين) */
+body.dark-mode .theirs .msg-bubble {
+    background-color: #3a3b3c !important;
+    color: #ffffff !important;
 }
 
-.card p {
-  color: var(--text-muted);
-  font-size: 0.9rem;
-  margin-bottom: 1.2rem;
+/* 6. الروابط والاستثناءات (لألوان مريحة للعين) */
+body.dark-mode a {
+    color: #4da3ff !important; /* أزرق فاتح مريح في الضلمة */
 }
 
-.card-footer {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding-top: 1rem;
-  border-top: 1px solid var(--border-color);
+body.dark-mode #handle, 
+body.dark-mode .post-footer small,
+body.dark-mode .post-time,
+body.dark-mode .del-hint {
+    color: #b0b3b8 !important; /* رمادي فاتح للنصوص الثانوية */
 }
 
-.price-coin {
-  color: var(--coin-gold);
-  font-weight: 700;
-  font-size: 0.95rem;
+/* 7. الأزرار في الوضع المظلم (اختياري لتحسين الشكل) */
+body.dark-mode .btn-edit, 
+body.dark-mode .upload-btns button {
+    background-color: #4e4f50 !important;
+    color: #ffffff !important;
+}
+body.dark-mode #but {
+    color: #1c1e21 !important; /* أو أي لون تحبه يظهر بوضوح جوه الدائرة الصفراء/البيضاء */
+    background-color: #ffffff !important; /* لو عايز الدائرة نفسها تفضل فاتحة */
+}
+/* زرار المنيو (مخفي في الكمبيوتر) */
+.menu-icon {
+    display: none;
+    font-size: 28px;
+    color: white;
+    cursor: pointer;
+    order: 0; /* عشان يجي في الأول خالص */
 }
 
-/* Footer */
-footer {
-  margin-top: 4rem;
-  padding: 2rem 5%;
-  border-top: 1px solid var(--border-color);
-  text-align: center;
-  color: var(--text-muted);
-  font-size: 0.9rem;
+/* القائمة الجانبية */
+.side-nav {
+    position: fixed;
+    top: 0;
+    left: -280px; /* مخفية جهة اليسار */
+    width: 260px;
+    height: 100%;
+    background: #111827; /* أغمق من الهيدر لشكل احترافي */
+    z-index: 2000;
+    transition: 0.4s ease-in-out;
+    padding: 20px;
+    box-shadow: 5px 0 15px rgba(0,0,0,0.3);
 }
 
-.footer-links {
-  display: flex;
-  justify-content: center;
-  gap: 1.5rem;
-  margin-bottom: 1rem;
-  flex-wrap: wrap;
+.side-nav.active {
+    left: 0; /* تظهر لما تاخد Class active */
 }
 
-.footer-links a {
-  color: var(--text-muted);
-  text-decoration: none;
+.close-btn {
+    font-size: 35px;
+    color: #60a5fa;
+    text-align: right;
+    cursor: pointer;
+    margin-bottom: 30px;
 }
 
-.footer-links a:hover {
-  color: #fff;
+.side-links {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.side-links a {
+    color: white;
+    text-decoration: none;
+    font-size: 18px;
+    font-weight: 600;
+    border-bottom: 1px solid #374151;
+    padding-bottom: 10px;
+    transition: 0.3s;
+}
+
+.side-links a:hover {
+    color: #60a5fa;
+    padding-left: 10px;
+}
+
+/* تعديل الموبايل */
+@media (max-width: 600px) {
+    .menu-icon {
+        display: block; /* يظهر في الموبايل بس */
+    }
+
+    .header .links {
+        display: none; /* إخفاء اللينكات العادية */
+    }
+}
+/* الكود ده هو اللي بيشغل كلمة RAINBOW_SPECIAL */
+.rainbow-text {
+    background: linear-gradient(45deg, #ff0000, #ff7f00, #ffff00, #00ff00, #0000ff, #4b0082, #8b00ff);
+    background-size: 400% 400%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    display: inline-block;
+    font-weight: bold;
+    animation: move-rainbow 3s linear infinite;
+}
+
+/* الأنميشن اللي بيخلي الألوان تتحرك */
+@keyframes move-rainbow {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
 }
 
